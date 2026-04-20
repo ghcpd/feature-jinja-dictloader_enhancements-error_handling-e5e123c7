@@ -479,6 +479,12 @@ class DictLoader(BaseLoader):
             # Provide a virtual filename for better debug tracebacks.
             filename = f"<DictLoader:{template}>"
             return source, filename, lambda: source == self.mapping.get(template)
+        # If the template name is Undefined, raise without a message so
+        # that TemplateNotFound triggers UndefinedError as expected.
+        from .runtime import Undefined
+
+        if isinstance(template, Undefined):
+            raise TemplateNotFound(template)
         # Provide a helpful error message listing available templates,
         # similar to FileSystemLoader's search path message.
         available = ", ".join(sorted(self.mapping))
