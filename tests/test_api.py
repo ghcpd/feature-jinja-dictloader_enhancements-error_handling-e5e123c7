@@ -132,6 +132,23 @@ class TestExtendedAPI:
         assert "'no_name_1' is undefined" in exc_message
         assert "no_name_2" in exc_message
 
+    def test_render_undefined_extends_or_include_name(self):
+        env = Environment(
+            loader=DictLoader(
+                {
+                    "layout.html": "{% block body %}{% endblock %}",
+                    "extends.html": "{% extends layout %}",
+                    "include.html": "{% include include_target %}",
+                }
+            )
+        )
+
+        with pytest.raises(UndefinedError, match="'layout' is undefined"):
+            env.get_template("extends.html").render()
+
+        with pytest.raises(UndefinedError, match="'include_target' is undefined"):
+            env.get_template("include.html").render()
+
     def test_autoescape_autoselect(self, env):
         def select_autoescape(name):
             if name is None or "." not in name:

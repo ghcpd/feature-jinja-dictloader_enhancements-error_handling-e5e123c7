@@ -472,6 +472,11 @@ class DictLoader(BaseLoader):
     def get_source(
         self, environment: "Environment", template: str
     ) -> tuple[str, str | None, t.Callable[[], bool]]:
+        from .runtime import Undefined
+
+        if isinstance(template, Undefined):
+            raise TemplateNotFound(template)
+
         if template in self.mapping:
             source = self.mapping[template]
             if self.preprocessor is not None:
