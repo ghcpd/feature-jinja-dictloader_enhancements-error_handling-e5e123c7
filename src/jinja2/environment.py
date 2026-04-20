@@ -1009,6 +1009,8 @@ class Environment:
         """
         if isinstance(name, Template):
             return name
+        if isinstance(name, Undefined):
+            name._fail_with_undefined_error()
         if parent is not None:
             name = self.join_path(name, parent)
 
