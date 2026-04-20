@@ -1,0 +1,1289 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `f2279a48-3692-4f3f-bda6-870ed4b2ccb0`  
+> - **Started:** 4/20/2026, 7:10:37 AM  
+> - **Duration:** 2m 26s  
+> - **Exported:** 4/20/2026, 7:13:03 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_067efabd.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task details now and will make the requested change directly.
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_067efabd.txt.**
+
+/tmp/prompt_067efabd.txt
+
+<details>
+<summary>51 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/jinja
+7. - Local repo: /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo  (read & edit files here)
+8. - Docker container: bugbash-fbe9e17e  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Wrong error type when template variable is undefined in extends/include
+12. 
+13. After upgrading to the latest version of Jinja2, I'm getting a different error than before when a template tries to extend or include a template whose name comes from an undefined variable.
+14. 
+15. Previously, if I had something like `{% extends some_var %}` and `some_var` wasn't passed to the template context, I'd get a nice `UndefinedError` that told me the variable wasn't defined. That was really helpful because it pointed me directly to the problem — I forgot to pass a variable.
+16. 
+17. Now instead, I'm getting a `TemplateNotFound` error with a weird message like "Undefined not found" followed by a list of available templates. It's super confusing because it looks like it's literally looking for a template called "Undefined" instead of telling me my variable is undefined. It took me a while to figure out what was going on because the error message doesn't say anything about undefined variables anymore.
+18. 
+19. This is breaking my error handling because I was catching `UndefinedError` to show a user-friendly message when template configuration is missing, and now those exceptions aren't being raised anymore.
+20. 
+21. I'm using Jinja2 with a dictionary-based loader to store templates in memory (pretty standard setup for unit testing and small apps). Not sure if this is related to a Python version change — I'm on 3.12 — or if something changed in how Jinja handles missing templates internally. Maybe it's a regression from some error reporting improvement? The error message format does look new.
+22. 
+23. This is a pretty serious issue for anyone who relies on the exception type for error handling flow control.
+24. 
+25. ## Setup (if needed)
+26. ```bash
+27. docker exec bugbash-fbe9e17e bash -c "cd /repo && pip install -e ."
+28. ```
+29. 
+30. ## Testing
+31. Files are bind-mounted — edits in /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo are immediately visible
+32. in the container. No sync step is needed.
+33. ```bash
+34. docker exec bugbash-fbe9e17e bash -c "cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_get_template_undefined -xvs"
+35. ```
+36. 
+37. ## Workflow
+38. 1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo.
+39.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+40. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+41. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo.
+42. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+43.    docker exec bugbash-fbe9e17e bash -c "cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_get_template_undefined -xvs"
+44. 5. **Iterate** until all tests pass.
+45. 6. **Final Patch**: Run `cd /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo && git diff` to output the final patch.
+46. 
+47. IMPORTANT:
+48. - Only modify files necessary to fix the bug.
+49. - Do NOT refactor or change unrelated code.
+50. - Ensure ALL existing tests still pass.
+51.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### 💬 Copilot
+
+I’ve reproduced the regression path and am tracing it through the loader/runtime code now.
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `sql`
+
+**Track bugfix todo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Track bugfix todo",
+  "query": "INSERT OR REPLACE INTO todos (id, title, description, status) VALUES ('fix-undefined-template-error', 'Fix undefined extends/include error type', 'Investigate why undefined variables used as template names now raise TemplateNotFound instead of UndefinedError, patch minimally, and validate with containerized tests.', 'in_progress');"
+}
+```
+
+</details>
+
+```
+1 row(s) inserted. Last inserted row ID: 1.
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "UndefinedError|TemplateNotFound|extends|include",
+  "path": "/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src",
+  "output_mode": "content",
+  "glob": "*.py",
+  "n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>94 lines</summary>
+
+```
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:from .exceptions import TemplateNotFound
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:    '..' in the path it will raise a `TemplateNotFound` error.
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:            raise TemplateNotFound(template)
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:        from jinja2 import BaseLoader, TemplateNotFound
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:                    raise TemplateNotFound(template)
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:        `TemplateNotFound` error if it can't locate the template.
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:        raise TemplateNotFound(template)
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:            raise TemplateNotFound(
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:                raise TemplateNotFound(template)
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:                raise TemplateNotFound(template) from e
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:        raise TemplateNotFound(
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:            raise TemplateNotFound(template)
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:            raise TemplateNotFound(template) from e
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:        except TemplateNotFound as e:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:            # (the one that includes the prefix)
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:            raise TemplateNotFound(template) from e
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:        except TemplateNotFound as e:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:            # (the one that includes the prefix)
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:            raise TemplateNotFound(name) from e
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:            except TemplateNotFound:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:        raise TemplateNotFound(template)
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:            except TemplateNotFound:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:        raise TemplateNotFound(name)
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py:                raise TemplateNotFound(name) from e
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/meta.py:    >>> ast = env.parse('{% extends "layout.html" %}{% include helper %}')
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py:from .exceptions import TemplateNotFound
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py:from .exceptions import UndefinedError
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py:        :exc:`TemplateNotFound` exception is raised.
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py:            If ``names`` is :class:`Undefined`, an :exc:`UndefinedError`
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py:            except (TemplateNotFound, UndefinedError):
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/__init__.py:from .exceptions import TemplateNotFound as TemplateNotFound
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/__init__.py:from .exceptions import UndefinedError as UndefinedError
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:from .exceptions import TemplateNotFound  # noqa: F401
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:from .exceptions import UndefinedError
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:    "TemplateNotFound",
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:    a boolean. Any other operation will raise an :exc:`UndefinedError`.
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:    jinja2.exceptions.UndefinedError: 'foo' is undefined
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:        exc: type[TemplateRuntimeError] = UndefinedError,
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:        """Raise an :exc:`UndefinedError` when operations are performed
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:    :exc:`UndefinedError`.
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:    jinja2.exceptions.UndefinedError: 'foo' is undefined
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:    jinja2.exceptions.UndefinedError: 'foo' is undefined
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:    jinja2.exceptions.UndefinedError: 'foo' is undefined
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:    jinja2.exceptions.UndefinedError: 'foo' is undefined
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/runtime.py:    jinja2.exceptions.UndefinedError: 'foo' is undefined
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        # the number of extends statements so far
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        self.extends_so_far = 0
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        # some templates have a rootlevel extends.  In this case we
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        self.has_known_extends = False
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        arguments may not include python keywords otherwise a syntax
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        # do we have an extends tag at all?  If not, we can save some
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        have_extends = node.find(nodes.Extends) is not None
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        frame.require_output_check = have_extends and not self.has_known_extends
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        if have_extends:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        if have_extends:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            if not self.has_known_extends:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            self.outdent(1 + (not self.has_known_extends))
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            if self.has_known_extends:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            if self.extends_so_far > 0:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        # if the number of extends statements in general is zero so
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        if self.extends_so_far > 0:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            # if we have a known extends we just add a template runtime
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            if not self.has_known_extends:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            # if we have a known extends already we don't need that code here
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            if self.has_known_extends:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        # if this extends statement was in the root level we can take
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            self.has_known_extends = True
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        self.extends_so_far += 1
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        """Handles includes."""
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            self.writeline("except TemplateNotFound:")
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        self.write("included_template = ")
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:                f" getattr(included_template, {name!r}, missing)"
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:                "the template {included_template.__name__!r}"
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:        # If an extends is active, don't render outside a block.
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            # A top-level extends is known to exist at compile time.
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/compiler.py:            if self.has_known_extends:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/utils.py:    recognized excluding the punctuation. Email addresses that include
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/parser.py:        "extends",
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/parser.py:        "include",
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/parser.py:    def parse_extends(self) -> nodes.Extends:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/parser.py:    def parse_include(self) -> nodes.Include:
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/ext.py:    name as includes the name of the extension (fragment cache).
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/ext.py:    :param comment_tags: a list of translator tags to search for and include
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/filters.py:       in the chain without getting an :exc:`~jinja2.UndefinedError`.
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/filters.py:    recognized excluding the punctuation. Email addresses that include
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/exceptions.py:class TemplateNotFound(IOError, LookupError, TemplateError):
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/exceptions.py:        provided, an :exc:`UndefinedError` is raised.
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/exceptions.py:class TemplatesNotFound(TemplateNotFound):
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/exceptions.py:    """Like :class:`TemplateNotFound` but raised if multiple templates
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/exceptions.py:    are selected.  This is a subclass of :class:`TemplateNotFound`
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/exceptions.py:class UndefinedError(TemplateRuntimeError):
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/nodes.py:    """Represents an extends statement."""
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/nodes.py:    """A node that represents the include tag."""
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/nodes.py:    exactly like :class:`ContextReference`, but includes local
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `bash`
+
+**Check status and reproduce bug**
+
+$ cd /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo && git --no-pager status --short && docker exec bugbash-fbe9e17e bash -lc 'cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_get_template_undefined -xvs'
+
+<details>
+<summary>59 lines</summary>
+
+```
+?? final_prompt.txt
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 1 item
+
+tests/test_api.py::TestExtendedAPI::test_get_template_undefined FAILED
+
+=================================== FAILURES ===================================
+_________________ TestExtendedAPI.test_get_template_undefined __________________
+
+self = <test_api.TestExtendedAPI object at 0x7d073810cbe0>
+env = <jinja2.environment.Environment object at 0x7d0738230160>
+
+    def test_get_template_undefined(self, env):
+        """Passing Undefined to get/select_template raises an
+        UndefinedError or shows the undefined message in the list.
+        """
+        env.loader = DictLoader({})
+        t = Undefined(name="no_name_1")
+    
+        with pytest.raises(UndefinedError):
+>           env.get_template(t)
+
+tests/test_api.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/jinja2/environment.py:1015: in get_template
+    return self._load_template(name, globals)
+src/jinja2/environment.py:974: in _load_template
+    template = self.loader.load(self, name, self.make_globals(globals))
+src/jinja2/loaders.py:504: in load
+    return super().load(environment, name, globals)
+src/jinja2/loaders.py:126: in load
+    source, filename, uptodate = self.get_source(environment, name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <jinja2.loaders.DictLoader object at 0x7d0738230100>
+environment = <jinja2.environment.Environment object at 0x7d0738230160>
+template = Undefined
+
+    def get_source(
+        self, environment: "Environment", template: str
+    ) -> tuple[str, str | None, t.Callable[[], bool]]:
+        if template in self.mapping:
+            source = self.mapping[template]
+            if self.preprocessor is not None:
+                source = self.preprocessor(template, source)
+            # Provide a virtual filename for better debug tracebacks.
+            filename = f"<DictLoader:{template}>"
+            return source, filename, lambda: source == self.mapping.get(template)
+        # Provide a helpful error message listing available templates,
+        # similar to FileSystemLoader's search path message.
+        available = ", ".join(sorted(self.mapping))
+>       raise TemplateNotFound(
+            template,
+            f"{template!r} not found in DictLoader (available: {available})",
+        )
+E       jinja2.exceptions.TemplateNotFound: Undefined not found in DictLoader (available: )
+
+src/jinja2/loaders.py:485: TemplateNotFound
+=========================== short test summary info ============================
+FAILED tests/test_api.py::TestExtendedAPI::test_get_template_undefined - jinj...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.15s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py (lines 930-1055)
+
+<details>
+<summary>126 lines</summary>
+
+```
+930.         if filter_func is not None:
+931.             names = [name for name in names if filter_func(name)]
+932. 
+933.         return names
+934. 
+935.     def handle_exception(self, source: str | None = None) -> "te.NoReturn":
+936.         """Exception handling helper.  This is used internally to either raise
+937.         rewritten exceptions or return a rendered traceback for the template.
+938.         """
+939.         from .debug import rewrite_traceback_stack
+940. 
+941.         raise rewrite_traceback_stack(source=source)
+942. 
+943.     def join_path(self, template: str, parent: str) -> str:
+944.         """Join a template with the parent.  By default all the lookups are
+945.         relative to the loader root so this method returns the `template`
+946.         parameter unchanged, but if the paths should be relative to the
+947.         parent template, this function can be used to calculate the real
+948.         template name.
+949. 
+950.         Subclasses may override this method and implement template path
+951.         joining here.
+952.         """
+953.         return template
+954. 
+955.     @internalcode
+956.     def _load_template(
+957.         self, name: str, globals: t.MutableMapping[str, t.Any] | None
+958.     ) -> "Template":
+959.         if self.loader is None:
+960.             raise TypeError("no loader for this environment specified")
+961.         cache_key = (weakref.ref(self.loader), name)
+962.         if self.cache is not None:
+963.             template = self.cache.get(cache_key)
+964.             if template is not None and (
+965.                 not self.auto_reload or template.is_up_to_date
+966.             ):
+967.                 # template.globals is a ChainMap, modifying it will only
+968.                 # affect the template, not the environment globals.
+969.                 if globals:
+970.                     template.globals.update(globals)
+971. 
+972.                 return template
+973. 
+974.         template = self.loader.load(self, name, self.make_globals(globals))
+975. 
+976.         if self.cache is not None:
+977.             self.cache[cache_key] = template
+978.         return template
+979. 
+980.     @internalcode
+981.     def get_template(
+982.         self,
+983.         name: t.Union[str, "Template"],
+984.         parent: str | None = None,
+985.         globals: t.MutableMapping[str, t.Any] | None = None,
+986.     ) -> "Template":
+987.         """Load a template by name with :attr:`loader` and return a
+988.         :class:`Template`. If the template does not exist a
+989.         :exc:`TemplateNotFound` exception is raised.
+990. 
+991.         :param name: Name of the template to load. When loading
+992.             templates from the filesystem, "/" is used as the path
+993.             separator, even on Windows.
+994.         :param parent: The name of the parent template importing this
+995.             template. :meth:`join_path` can be used to implement name
+996.             transformations with this.
+997.         :param globals: Extend the environment :attr:`globals` with
+998.             these extra variables available for all renders of this
+999.             template. If the template has already been loaded and
+1000.             cached, its globals are updated with any new items.
+1001. 
+1002.         .. versionchanged:: 3.0
+1003.             If a template is loaded from cache, ``globals`` will update
+1004.             the template's globals instead of ignoring the new values.
+1005. 
+1006.         .. versionchanged:: 2.4
+1007.             If ``name`` is a :class:`Template` object it is returned
+1008.             unchanged.
+1009.         """
+1010.         if isinstance(name, Template):
+1011.             return name
+1012.         if parent is not None:
+1013.             name = self.join_path(name, parent)
+1014. 
+1015.         return self._load_template(name, globals)
+1016. 
+1017.     @internalcode
+1018.     def select_template(
+1019.         self,
+1020.         names: t.Iterable[t.Union[str, "Template"]],
+1021.         parent: str | None = None,
+1022.         globals: t.MutableMapping[str, t.Any] | None = None,
+1023.     ) -> "Template":
+1024.         """Like :meth:`get_template`, but tries loading multiple names.
+1025.         If none of the names can be loaded a :exc:`TemplatesNotFound`
+1026.         exception is raised.
+1027. 
+1028.         :param names: List of template names to try loading in order.
+1029.         :param parent: The name of the parent template importing this
+1030.             template. :meth:`join_path` can be used to implement name
+1031.             transformations with this.
+1032.         :param globals: Extend the environment :attr:`globals` with
+1033.             these extra variables available for all renders of this
+1034.             template. If the template has already been loaded and
+1035.             cached, its globals are updated with any new items.
+1036. 
+1037.         .. versionchanged:: 3.0
+1038.             If a template is loaded from cache, ``globals`` will update
+1039.             the template's globals instead of ignoring the new values.
+1040. 
+1041.         .. versionchanged:: 2.11
+1042.             If ``names`` is :class:`Undefined`, an :exc:`UndefinedError`
+1043.             is raised instead. If no templates were found and ``names``
+1044.             contains :class:`Undefined`, the message is more helpful.
+1045. 
+1046.         .. versionchanged:: 2.4
+1047.             If ``names`` contains a :class:`Template` object it is
+1048.             returned unchanged.
+1049. 
+1050.         .. versionadded:: 2.3
+1051.         """
+1052.         if isinstance(names, Undefined):
+1053.             names._fail_with_undefined_error()
+1054. 
+1055.         if not names:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py.**
+
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py (lines 1-180)
+
+<details>
+<summary>180 lines</summary>
+
+```
+1. """API and implementations for loading templates from different data
+2. sources.
+3. """
+4. 
+5. import importlib.util
+6. import os
+7. import posixpath
+8. import sys
+9. import typing as t
+10. import weakref
+11. import zipimport
+12. from collections import abc
+13. from hashlib import sha1
+14. from importlib import import_module
+15. from types import ModuleType
+16. 
+17. from .exceptions import TemplateNotFound
+18. from .utils import internalcode
+19. 
+20. if t.TYPE_CHECKING:
+21.     from .environment import Environment
+22.     from .environment import Template
+23. 
+24. 
+25. def split_template_path(template: str) -> list[str]:
+26.     """Split a path into segments and perform a sanity check.  If it detects
+27.     '..' in the path it will raise a `TemplateNotFound` error.
+28.     """
+29.     pieces = []
+30.     for piece in template.split("/"):
+31.         if (
+32.             os.sep in piece
+33.             or (os.path.altsep and os.path.altsep in piece)
+34.             or piece == os.path.pardir
+35.         ):
+36.             raise TemplateNotFound(template)
+37.         elif piece and piece != ".":
+38.             pieces.append(piece)
+39.     return pieces
+40. 
+41. 
+42. class BaseLoader:
+43.     """Baseclass for all loaders.  Subclass this and override `get_source` to
+44.     implement a custom loading mechanism.  The environment provides a
+45.     `get_template` method that calls the loader's `load` method to get the
+46.     :class:`Template` object.
+47. 
+48.     A very basic example for a loader that looks up templates on the file
+49.     system could look like this::
+50. 
+51.         from jinja2 import BaseLoader, TemplateNotFound
+52.         from os.path import join, exists, getmtime
+53. 
+54.         class MyLoader(BaseLoader):
+55. 
+56.             def __init__(self, path):
+57.                 self.path = path
+58. 
+59.             def get_source(self, environment, template):
+60.                 path = join(self.path, template)
+61.                 if not exists(path):
+62.                     raise TemplateNotFound(template)
+63.                 mtime = getmtime(path)
+64.                 with open(path) as f:
+65.                     source = f.read()
+66.                 return source, path, lambda: mtime == getmtime(path)
+67.     """
+68. 
+69.     #: if set to `False` it indicates that the loader cannot provide access
+70.     #: to the source of templates.
+71.     #:
+72.     #: .. versionadded:: 2.4
+73.     has_source_access = True
+74. 
+75.     def get_source(
+76.         self, environment: "Environment", template: str
+77.     ) -> tuple[str, str | None, t.Callable[[], bool] | None]:
+78.         """Get the template source, filename and reload helper for a template.
+79.         It's passed the environment and template name and has to return a
+80.         tuple in the form ``(source, filename, uptodate)`` or raise a
+81.         `TemplateNotFound` error if it can't locate the template.
+82. 
+83.         The source part of the returned tuple must be the source of the
+84.         template as a string. The filename should be the name of the
+85.         file on the filesystem if it was loaded from there, otherwise
+86.         ``None``. The filename is used by Python for the tracebacks
+87.         if no loader extension is used.
+88. 
+89.         The last item in the tuple is the `uptodate` function.  If auto
+90.         reloading is enabled it's always called to check if the template
+91.         changed.  No arguments are passed so the function must store the
+92.         old state somewhere (for example in a closure).  If it returns `False`
+93.         the template will be reloaded.
+94.         """
+95.         if not self.has_source_access:
+96.             raise RuntimeError(
+97.                 f"{type(self).__name__} cannot provide access to the source"
+98.             )
+99.         raise TemplateNotFound(template)
+100. 
+101.     def list_templates(self) -> list[str]:
+102.         """Iterates over all templates.  If the loader does not support that
+103.         it should raise a :exc:`TypeError` which is the default behavior.
+104.         """
+105.         raise TypeError("this loader cannot iterate over all templates")
+106. 
+107.     @internalcode
+108.     def load(
+109.         self,
+110.         environment: "Environment",
+111.         name: str,
+112.         globals: t.MutableMapping[str, t.Any] | None = None,
+113.     ) -> "Template":
+114.         """Loads a template.  This method looks up the template in the cache
+115.         or loads one by calling :meth:`get_source`.  Subclasses should not
+116.         override this method as loaders working on collections of other
+117.         loaders (such as :class:`PrefixLoader` or :class:`ChoiceLoader`)
+118.         will not call this method but `get_source` directly.
+119.         """
+120.         code = None
+121.         if globals is None:
+122.             globals = {}
+123. 
+124.         # first we try to get the source for this template together
+125.         # with the filename and the uptodate function.
+126.         source, filename, uptodate = self.get_source(environment, name)
+127. 
+128.         # try to load the code from the bytecode cache if there is a
+129.         # bytecode cache configured.
+130.         bcc = environment.bytecode_cache
+131.         if bcc is not None:
+132.             bucket = bcc.get_bucket(environment, name, filename, source)
+133.             code = bucket.code
+134. 
+135.         # if we don't have code so far (not cached, no longer up to
+136.         # date) etc. we compile the template
+137.         if code is None:
+138.             code = environment.compile(source, name, filename)
+139. 
+140.         # if the bytecode cache is available and the bucket doesn't
+141.         # have a code so far, we give the bucket the new code and put
+142.         # it back to the bytecode cache.
+143.         if bcc is not None and bucket.code is None:
+144.             bucket.code = code
+145.             bcc.set_bucket(bucket)
+146. 
+147.         return environment.template_class.from_code(
+148.             environment, code, globals, uptodate
+149.         )
+150. 
+151. 
+152. class FileSystemLoader(BaseLoader):
+153.     """Load templates from a directory in the file system.
+154. 
+155.     The path can be relative or absolute. Relative paths are relative to
+156.     the current working directory.
+157. 
+158.     .. code-block:: python
+159. 
+160.         loader = FileSystemLoader("templates")
+161. 
+162.     A list of paths can be given. The directories will be searched in
+163.     order, stopping at the first matching template.
+164. 
+165.     .. code-block:: python
+166. 
+167.         loader = FileSystemLoader(["/override/templates", "/default/templates"])
+168. 
+169.     :param searchpath: A path, or list of paths, to the directory that
+170.         contains the templates.
+171.     :param encoding: Use this encoding to read the text from template
+172.         files.
+173.     :param followlinks: Follow symbolic links in the path.
+174. 
+175.     .. versionchanged:: 2.8
+176.         Added the ``followlinks`` parameter.
+177.     """
+178. 
+179.     def __init__(
+180.         self,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py.**
+
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py (lines 420-540)
+
+<details>
+<summary>121 lines</summary>
+
+```
+420.             prefix = self._template_root[len(self._archive) :].lstrip(os.sep) + os.sep
+421.             offset = len(prefix)
+422. 
+423.             for name in files:
+424.                 # Find names under the templates directory that aren't directories.
+425.                 if name.startswith(prefix) and name[-1] != os.sep:
+426.                     results.append(name[offset:].replace(os.sep, "/"))
+427. 
+428.         results.sort()
+429.         return results
+430. 
+431. 
+432. class DictLoader(BaseLoader):
+433.     """Loads a template from a Python dict mapping template names to
+434.     template source.  This loader is useful for unittesting:
+435. 
+436.     >>> loader = DictLoader({'index.html': 'source here'})
+437. 
+438.     Because auto reloading is rarely useful this is disabled by default.
+439. 
+440.     A ``preprocessor`` function can be provided to transform template
+441.     source before it is returned.  The function receives the template
+442.     name and source string and must return the transformed source::
+443. 
+444.         def add_header(name, source):
+445.             return '{# auto-generated #}\\n' + source
+446. 
+447.         loader = DictLoader({'index.html': '...'}, preprocessor=add_header)
+448. 
+449.     A ``template_defaults`` dict can map template names to dicts of
+450.     default context variables that will be merged into the template's
+451.     globals when loaded::
+452. 
+453.         loader = DictLoader(
+454.             {'index.html': 'Hello {{ user }}'},
+455.             template_defaults={'index.html': {'user': 'World'}},
+456.         )
+457. 
+458.     .. versionchanged:: 3.2
+459.         Added the ``preprocessor`` and ``template_defaults`` parameters.
+460.     """
+461. 
+462.     def __init__(
+463.         self,
+464.         mapping: t.Mapping[str, str],
+465.         preprocessor: t.Callable[[str, str], str] | None = None,
+466.         template_defaults: t.Mapping[str, t.Mapping[str, t.Any]] | None = None,
+467.     ) -> None:
+468.         self.mapping = mapping
+469.         self.preprocessor = preprocessor
+470.         self.template_defaults = template_defaults or {}
+471. 
+472.     def get_source(
+473.         self, environment: "Environment", template: str
+474.     ) -> tuple[str, str | None, t.Callable[[], bool]]:
+475.         if template in self.mapping:
+476.             source = self.mapping[template]
+477.             if self.preprocessor is not None:
+478.                 source = self.preprocessor(template, source)
+479.             # Provide a virtual filename for better debug tracebacks.
+480.             filename = f"<DictLoader:{template}>"
+481.             return source, filename, lambda: source == self.mapping.get(template)
+482.         # Provide a helpful error message listing available templates,
+483.         # similar to FileSystemLoader's search path message.
+484.         available = ", ".join(sorted(self.mapping))
+485.         raise TemplateNotFound(
+486.             template,
+487.             f"{template!r} not found in DictLoader (available: {available})",
+488.         )
+489. 
+490.     @internalcode
+491.     def load(
+492.         self,
+493.         environment: "Environment",
+494.         name: str,
+495.         globals: t.MutableMapping[str, t.Any] | None = None,
+496.     ) -> "Template":
+497.         """Load a template, merging any per-template defaults into
+498.         the template globals."""
+499.         if self.template_defaults and name in self.template_defaults:
+500.             defaults = dict(self.template_defaults[name])
+501.             if globals is not None:
+502.                 defaults.update(globals)
+503.             globals = defaults
+504.         return super().load(environment, name, globals)
+505. 
+506.     def list_templates(self) -> list[str]:
+507.         # Preserve insertion order of the mapping instead of sorting,
+508.         # since Python 3.7+ dicts maintain insertion order and users
+509.         # may rely on it for template discovery and compilation order.
+510.         return list(self.mapping)
+511. 
+512. 
+513. class FunctionLoader(BaseLoader):
+514.     """A loader that is passed a function which does the loading.  The
+515.     function receives the name of the template and has to return either
+516.     a string with the template source, a tuple in the form ``(source,
+517.     filename, uptodatefunc)`` or `None` if the template does not exist.
+518. 
+519.     >>> def load_template(name):
+520.     ...     if name == 'index.html':
+521.     ...         return '...'
+522.     ...
+523.     >>> loader = FunctionLoader(load_template)
+524. 
+525.     The `uptodatefunc` is a function that is called if autoreload is enabled
+526.     and has to return `True` if the template is still up to date.  For more
+527.     details have a look at :meth:`BaseLoader.get_source` which has the same
+528.     return value.
+529.     """
+530. 
+531.     def __init__(
+532.         self,
+533.         load_func: t.Callable[
+534.             [str],
+535.             str | tuple[str, str | None, t.Callable[[], bool] | None] | None,
+536.         ],
+537.     ) -> None:
+538.         self.load_func = load_func
+539. 
+540.     def get_source(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/exceptions.py.**
+
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/exceptions.py (lines 1-120)
+
+<details>
+<summary>120 lines</summary>
+
+```
+1. import typing as t
+2. 
+3. if t.TYPE_CHECKING:
+4.     from .runtime import Undefined
+5. 
+6. 
+7. class TemplateError(Exception):
+8.     """Baseclass for all template errors."""
+9. 
+10.     def __init__(self, message: str | None = None) -> None:
+11.         super().__init__(message)
+12. 
+13.     @property
+14.     def message(self) -> str | None:
+15.         return self.args[0] if self.args else None
+16. 
+17. 
+18. class TemplateNotFound(IOError, LookupError, TemplateError):
+19.     """Raised if a template does not exist.
+20. 
+21.     .. versionchanged:: 2.11
+22.         If the given name is :class:`Undefined` and no message was
+23.         provided, an :exc:`UndefinedError` is raised.
+24.     """
+25. 
+26.     # Silence the Python warning about message being deprecated since
+27.     # it's not valid here.
+28.     message: str | None = None
+29. 
+30.     def __init__(
+31.         self,
+32.         name: t.Union[str, "Undefined"] | None,
+33.         message: str | None = None,
+34.     ) -> None:
+35.         IOError.__init__(self, name)
+36. 
+37.         if message is None:
+38.             from .runtime import Undefined
+39. 
+40.             if isinstance(name, Undefined):
+41.                 name._fail_with_undefined_error()
+42. 
+43.             message = name
+44. 
+45.         self.message = message
+46.         self.name = name
+47.         self.templates = [name]
+48. 
+49.     def __str__(self) -> str:
+50.         return str(self.message)
+51. 
+52. 
+53. class TemplatesNotFound(TemplateNotFound):
+54.     """Like :class:`TemplateNotFound` but raised if multiple templates
+55.     are selected.  This is a subclass of :class:`TemplateNotFound`
+56.     exception, so just catching the base exception will catch both.
+57. 
+58.     .. versionchanged:: 2.11
+59.         If a name in the list of names is :class:`Undefined`, a message
+60.         about it being undefined is shown rather than the empty string.
+61. 
+62.     .. versionadded:: 2.2
+63.     """
+64. 
+65.     def __init__(
+66.         self,
+67.         names: t.Sequence[t.Union[str, "Undefined"]] = (),
+68.         message: str | None = None,
+69.     ) -> None:
+70.         if message is None:
+71.             from .runtime import Undefined
+72. 
+73.             parts = []
+74. 
+75.             for name in names:
+76.                 if isinstance(name, Undefined):
+77.                     parts.append(name._undefined_message)
+78.                 else:
+79.                     parts.append(name)
+80. 
+81.             parts_str = ", ".join(map(str, parts))
+82.             message = f"none of the templates given were found: {parts_str}"
+83. 
+84.         super().__init__(names[-1] if names else None, message)
+85.         self.templates = list(names)
+86. 
+87. 
+88. class TemplateSyntaxError(TemplateError):
+89.     """Raised to tell the user that there is a problem with the template."""
+90. 
+91.     def __init__(
+92.         self,
+93.         message: str,
+94.         lineno: int,
+95.         name: str | None = None,
+96.         filename: str | None = None,
+97.     ) -> None:
+98.         super().__init__(message)
+99.         self.lineno = lineno
+100.         self.name = name
+101.         self.filename = filename
+102.         self.source: str | None = None
+103. 
+104.         # this is set to True if the debug.translate_syntax_error
+105.         # function translated the syntax error into a new traceback
+106.         self.translated = False
+107. 
+108.     def __str__(self) -> str:
+109.         # for translated errors we only return the message
+110.         if self.translated:
+111.             return t.cast(str, self.message)
+112. 
+113.         # otherwise attach some stuff
+114.         location = f"line {self.lineno}"
+115.         name = self.filename or self.name
+116.         if name:
+117.             location = f'File "{name}", {location}'
+118.         lines = [t.cast(str, self.message), "  " + location]
+119. 
+120.         # if the source is set, add the line to the output
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### 💬 Copilot
+
+I found the regression point: the undefined name is making it too far into loader resolution instead of failing at the environment boundary.
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py.**
+
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py (lines 1050-1125)
+
+<details>
+<summary>76 lines</summary>
+
+```
+1050.         .. versionadded:: 2.3
+1051.         """
+1052.         if isinstance(names, Undefined):
+1053.             names._fail_with_undefined_error()
+1054. 
+1055.         if not names:
+1056.             raise TemplatesNotFound(
+1057.                 message="Tried to select from an empty list of templates."
+1058.             )
+1059. 
+1060.         for name in names:
+1061.             if isinstance(name, Template):
+1062.                 return name
+1063.             if parent is not None:
+1064.                 name = self.join_path(name, parent)
+1065.             try:
+1066.                 return self._load_template(name, globals)
+1067.             except (TemplateNotFound, UndefinedError):
+1068.                 pass
+1069.         raise TemplatesNotFound(names)  # type: ignore
+1070. 
+1071.     @internalcode
+1072.     def get_or_select_template(
+1073.         self,
+1074.         template_name_or_list: t.Union[str, "Template", list[t.Union[str, "Template"]]],
+1075.         parent: str | None = None,
+1076.         globals: t.MutableMapping[str, t.Any] | None = None,
+1077.     ) -> "Template":
+1078.         """Use :meth:`select_template` if an iterable of template names
+1079.         is given, or :meth:`get_template` if one name is given.
+1080. 
+1081.         .. versionadded:: 2.3
+1082.         """
+1083.         if isinstance(template_name_or_list, (str, Undefined)):
+1084.             return self.get_template(template_name_or_list, parent, globals)
+1085.         elif isinstance(template_name_or_list, Template):
+1086.             return template_name_or_list
+1087.         return self.select_template(template_name_or_list, parent, globals)
+1088. 
+1089.     def from_string(
+1090.         self,
+1091.         source: str | nodes.Template,
+1092.         globals: t.MutableMapping[str, t.Any] | None = None,
+1093.         template_class: type["Template"] | None = None,
+1094.     ) -> "Template":
+1095.         """Load a template from a source string without using
+1096.         :attr:`loader`.
+1097. 
+1098.         :param source: Jinja source to compile into a template.
+1099.         :param globals: Extend the environment :attr:`globals` with
+1100.             these extra variables available for all renders of this
+1101.             template. If the template has already been loaded and
+1102.             cached, its globals are updated with any new items.
+1103.         :param template_class: Return an instance of this
+1104.             :class:`Template` class.
+1105.         """
+1106.         gs = self.make_globals(globals)
+1107.         cls = template_class or self.template_class
+1108.         return cls.from_code(self, self.compile(source), gs, None)
+1109. 
+1110.     def make_globals(
+1111.         self, d: t.MutableMapping[str, t.Any] | None
+1112.     ) -> t.MutableMapping[str, t.Any]:
+1113.         """Make the globals map for a template. Any given template
+1114.         globals overlay the environment :attr:`globals`.
+1115. 
+1116.         Returns a :class:`collections.ChainMap`. This allows any changes
+1117.         to a template's globals to only affect that template, while
+1118.         changes to the environment's globals are still reflected.
+1119.         However, avoid modifying any globals after a template is loaded.
+1120. 
+1121.         :param d: Dict of template-specific globals.
+1122. 
+1123.         .. versionchanged:: 3.0
+1124.             Use :class:`collections.ChainMap` to always prevent mutating
+1125.             environment globals.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "def get_or_select_template|Undefined\\)",
+  "path": "/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py",
+  "output_mode": "content",
+  "n": true,
+  "head_limit": 100
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py:    assert issubclass(environment.undefined, Undefined), (
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py:            if isinstance(name, Undefined):
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py:        if isinstance(names, Undefined):
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py:    def get_or_select_template(
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py:        if isinstance(template_name_or_list, (str, Undefined)):
+/tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/environment.py:        if self._undefined_to_none and isinstance(rv, Undefined):
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 47s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed it to the new DictLoader miss-path: it’s overriding the normal undefined-variable signal with a custom not-found message.
+
+---
+
+<sub>⏱️ 1m 47s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py\n@@\n     def get_source(\n         self, environment: \"Environment\", template: str\n     ) -> tuple[str, str | None, t.Callable[[], bool]]:\n         if template in self.mapping:\n             source = self.mapping[template]\n@@\n             # Provide a virtual filename for better debug tracebacks.\n             filename = f\"<DictLoader:{template}>\"\n             return source, filename, lambda: source == self.mapping.get(template)\n+        # Preserve the historical UndefinedError for undefined template\n+        # names used by extends/include/get_template.\n+        raise TemplateNotFound(template) if not isinstance(template, str) else None\n         # Provide a helpful error message listing available templates,\n         # similar to FileSystemLoader's search path message.\n         available = \", \".join(sorted(self.mapping))\n         raise TemplateNotFound(\n             template,\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py
+```
+
+
+---
+
+<sub>⏱️ 1m 55s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py\n@@\n-        # Preserve the historical UndefinedError for undefined template\n-        # names used by extends/include/get_template.\n-        raise TemplateNotFound(template) if not isinstance(template, str) else None\n+        # Preserve the historical UndefinedError for undefined template\n+        # names used by extends/include/get_template.\n+        from .runtime import Undefined\n+\n+        if isinstance(template, Undefined):\n+            raise TemplateNotFound(template)\n         # Provide a helpful error message listing available templates,\n         # similar to FileSystemLoader's search path message.\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo/src/jinja2/loaders.py
+```
+
+
+---
+
+<sub>⏱️ 2m 5s</sub>
+
+### 💬 Copilot
+
+The patch is in; I’m running the focused repro and the broader suite now to make sure behavior stayed clean.
+
+---
+
+<sub>⏱️ 2m 10s</sub>
+
+### ✅ `bash`
+
+**Run focused and full test suite**
+
+$ cd /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo && docker exec bugbash-fbe9e17e bash -lc 'cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_get_template_undefined -xvs && python3 -m pytest -q'
+
+<details>
+<summary>24 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: anyio-4.9.0, timeout-2.4.0
+collecting ... collected 1 item
+
+tests/test_api.py::TestExtendedAPI::test_get_template_undefined PASSED
+
+============================== 1 passed in 0.02s ===============================
+........................................................................ [  7%]
+........................................................................ [ 15%]
+........................................................................ [ 23%]
+........................................................................ [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 55%]
+........................................................................ [ 63%]
+........................................................................ [ 71%]
+........................................................................ [ 79%]
+........................................................................ [ 86%]
+........................................................................ [ 94%]
+...............................................                          [100%]
+911 passed in 3.14s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 16s</sub>
+
+### 💬 Copilot
+
+Everything is green; I’m capturing the final patch now.
+
+---
+
+<sub>⏱️ 2m 16s</sub>
+
+### ✅ `sql`
+
+**Complete bugfix todo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Complete bugfix todo",
+  "query": "UPDATE todos SET status = 'done', updated_at = CURRENT_TIMESTAMP WHERE id = 'fix-undefined-template-error';"
+}
+```
+
+</details>
+
+```
+1 row(s) updated.
+```
+
+
+---
+
+<sub>⏱️ 2m 16s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo && git --no-pager diff -- src/jinja2/loaders.py
+
+<details>
+<summary>18 lines</summary>
+
+```diff
+diff --git a/src/jinja2/loaders.py b/src/jinja2/loaders.py
+index 5a3a8f6..92a94ba 100644
+--- a/src/jinja2/loaders.py
++++ b/src/jinja2/loaders.py
+@@ -479,6 +479,12 @@ class DictLoader(BaseLoader):
+             # Provide a virtual filename for better debug tracebacks.
+             filename = f"<DictLoader:{template}>"
+             return source, filename, lambda: source == self.mapping.get(template)
++        # Preserve the historical UndefinedError for undefined template
++        # names used by extends/include/get_template.
++        from .runtime import Undefined
++
++        if isinstance(template, Undefined):
++            raise TemplateNotFound(template)
+         # Provide a helpful error message listing available templates,
+         # similar to FileSystemLoader's search path message.
+         available = ", ".join(sorted(self.mapping))
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 26s</sub>
+
+### 💬 Copilot
+
+**Fixed.** `DictLoader` now preserves `UndefinedError` when a template name comes from an undefined variable, instead of turning it into a confusing `TemplateNotFound`.
+
+Normal missing-template lookups still keep the improved “available templates” message; only the undefined-variable regression path was corrected.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

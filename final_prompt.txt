@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/jinja
+- Local repo: /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo  (read & edit files here)
+- Docker container: bugbash-fbe9e17e  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Wrong error type when template variable is undefined in extends/include
+
+After upgrading to the latest version of Jinja2, I'm getting a different error than before when a template tries to extend or include a template whose name comes from an undefined variable.
+
+Previously, if I had something like `{% extends some_var %}` and `some_var` wasn't passed to the template context, I'd get a nice `UndefinedError` that told me the variable wasn't defined. That was really helpful because it pointed me directly to the problem — I forgot to pass a variable.
+
+Now instead, I'm getting a `TemplateNotFound` error with a weird message like "Undefined not found" followed by a list of available templates. It's super confusing because it looks like it's literally looking for a template called "Undefined" instead of telling me my variable is undefined. It took me a while to figure out what was going on because the error message doesn't say anything about undefined variables anymore.
+
+This is breaking my error handling because I was catching `UndefinedError` to show a user-friendly message when template configuration is missing, and now those exceptions aren't being raised anymore.
+
+I'm using Jinja2 with a dictionary-based loader to store templates in memory (pretty standard setup for unit testing and small apps). Not sure if this is related to a Python version change — I'm on 3.12 — or if something changed in how Jinja handles missing templates internally. Maybe it's a regression from some error reporting improvement? The error message format does look new.
+
+This is a pretty serious issue for anyone who relies on the exception type for error handling flow control.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-fbe9e17e bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-fbe9e17e bash -c "cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_get_template_undefined -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-fbe9e17e bash -c "cd /repo && python3 -m pytest tests/test_api.py::TestExtendedAPI::test_get_template_undefined -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-jinja-dictloader_enhancements-error_handling-e5e123c7_goldeneye_n_nv659o/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
